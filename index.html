@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 4 English: Preposition of Time 'on' & Days / Dates</title>
+  <!-- Load Google Fonts for kid-friendly rounded typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom Game Styles & Kid-Friendly Animations */
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #fef3c7 0%, #e0f2fe 50%, #fce7f3 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Interactive Word / Phrase Tile Styling */
+    .word-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.35rem 0.65rem;
+      margin: 0.25rem 0.15rem;
+      border-radius: 1rem;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .word-btn:hover {
+      background-color: rgba(253, 224, 71, 0.5);
+      transform: translateY(-3px) scale(1.04);
+    }
+
+    .word-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Hand-drawn Red Circle SVG Overlay */
+    .circle-svg {
+      position: absolute;
+      inset: -10px -14px;
+      width: calc(100% + 28px);
+      height: calc(100% + 20px);
+      pointer-events: none;
+      overflow: visible;
+      z-index: 10;
+    }
+
+    .circle-path {
+      fill: none;
+      stroke: #ef4444;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawStroke 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      filter: drop-shadow(0 2px 4px rgba(239, 68, 68, 0.3));
+    }
+
+    /* Hand-drawn Blue Double Underline SVG Overlay */
+    .underline-svg {
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      bottom: -8px;
+      width: calc(100% + 8px);
+      height: 16px;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 10;
+    }
+
+    .underline-path {
+      fill: none;
+      stroke: #2563eb;
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-dasharray: 360;
+      stroke-dashoffset: 360;
+      animation: drawStroke 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      filter: drop-shadow(0 2px 4px rgba(37, 99, 235, 0.3));
+    }
+
+    @keyframes drawStroke {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* Gentle Shake Animation for Wrong Answer */
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-2deg); }
+      40% { transform: translateX(8px) rotate(2deg); }
+      60% { transform: translateX(-6px) rotate(-1deg); }
+      80% { transform: translateX(6px) rotate(1deg); }
+    }
+
+    .shake-wrong {
+      animation: gentleShake 0.45s ease-in-out;
+      background-color: rgba(254, 202, 202, 0.75) !important;
+    }
+
+    /* 3D Tactile Classroom Buttons */
+    .btn-3d {
+      transition: all 0.15s ease;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+    }
+    .btn-3d:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    .tool-active-circle {
+      background-color: #fee2e2;
+      border-color: #ef4444;
+      color: #b91c1c;
+      transform: scale(1.04);
+      box-shadow: 0 8px 20px rgba(239, 68, 68, 0.25);
+    }
+
+    .tool-active-underline {
+      background-color: #dbeafe;
+      border-color: #2563eb;
+      color: #1d4ed8;
+      transform: scale(1.04);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Floating Celebration Confetti */
+    .confetti-piece {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 50;
+      animation: confettiFall 1.4s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) rotate(540deg) scale(0.5);
+      }
+    }
+
+    /* Pop-in animation for cards */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-6 flex flex-col items-center justify-center">
+
+  <!-- Main Classroom Game Container -->
+  <div class="w-full max-w-4xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-orange-300 overflow-hidden">
+    
+    <!-- Top Header Bar -->
+    <header class="bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500 text-white px-5 py-4 sm:px-8 sm:py-5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 bg-white text-orange-600 rounded-2xl flex items-center justify-center text-2xl sm:text-3xl font-black shadow-md rotate-[-4deg]">
+          🗓️
+        </div>
+        <div>
+          <span class="inline-block bg-white/25 text-xs sm:text-sm font-bold px-2.5 py-0.5 rounded-full tracking-wide mb-0.5">
+            Primary 4 English • Grammar Practice
+          </span>
+          <h1 class="font-display text-xl sm:text-3xl font-bold tracking-tight drop-shadow-sm">
+            Preposition of Time: <span class="text-yellow-200 underline decoration-wavy">'on'</span> + Days / Dates
+          </h1>
+        </div>
+      </div>
+
+      <!-- Score & Sound Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <div class="bg-white/20 backdrop-blur-sm px-3.5 py-2 rounded-2xl flex items-center gap-2 border border-white/30">
+          <span class="text-xl sm:text-2xl">⭐</span>
+          <span class="font-display text-lg sm:text-xl font-bold" id="star-count">0 / 16</span>
+        </div>
+        <button id="sound-toggle" onclick="toggleSound()" aria-label="Toggle Sound"
+          class="bg-white/20 hover:bg-white/30 active:scale-95 transition p-2.5 sm:p-3 rounded-2xl border border-white/30 text-xl sm:text-2xl cursor-pointer"
+          title="Mute / Unmute Sound">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Interactive Game Area -->
+    <main id="game-screen" class="p-5 sm:p-8">
+      
+      <!-- Progress Bar & Question Indicator -->
+      <div class="mb-6">
+        <div class="flex items-center justify-between text-sm sm:text-base font-extrabold text-slate-600 mb-2">
+          <span id="question-badge" class="bg-orange-100 text-orange-800 px-3.5 py-1 rounded-full">
+            Question 1 of 8
+          </span>
+          <span id="step-status" class="text-indigo-600">
+            0 / 2 Completed
+          </span>
+        </div>
+        <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden border border-slate-200 p-0.5">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-orange-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 12.5%;"></div>
+        </div>
+      </div>
+
+      <!-- Instruction Banner -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 mb-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-3 text-center sm:text-left">
+          <span class="text-3xl hidden sm:inline">👩‍🏫</span>
+          <div>
+            <p class="font-bold text-slate-800 text-base sm:text-lg">
+              Step 1: <span class="text-red-600 font-black">CIRCLE 'on'</span> (<code class="bg-red-100 text-red-700 px-1.5 rounded">on</code>) &nbsp;|&nbsp; 
+              Step 2: <span class="text-blue-600 font-black">UNDERLINE the Day or Date</span>
+            </p>
+            <p class="text-xs sm:text-sm text-slate-600 font-semibold mt-0.5">
+              Choose a pen tool below, then tap the matching word or date in the sentence!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool Selector Buttons (Circle vs Underline) -->
+      <div class="grid grid-cols-2 gap-3 sm:gap-5 max-w-2xl mx-auto mb-7">
+        <button id="tool-circle-btn" onclick="selectTool('circle')"
+          class="btn-3d tool-active-circle border-3 border-red-400 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 font-extrabold text-base sm:text-lg cursor-pointer">
+          <span class="w-8 h-8 rounded-full border-4 border-red-500 flex items-center justify-center text-red-600 font-black text-sm bg-white shrink-0">
+            on
+          </span>
+          <div class="text-center sm:text-left leading-tight">
+            <div>⭕ Circle 'on'</div>
+            <div class="text-xs sm:text-sm opacity-85 font-bold">Red Circle Pen</div>
+          </div>
+        </button>
+
+        <button id="tool-underline-btn" onclick="selectTool('underline')"
+          class="btn-3d bg-slate-50 border-2 border-slate-300 text-slate-700 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 font-extrabold text-base sm:text-lg cursor-pointer">
+          <span class="px-2 py-0.5 rounded bg-white border border-blue-300 text-blue-600 font-black text-xs sm:text-sm underline decoration-blue-600 decoration-4 shrink-0">
+            Monday
+          </span>
+          <div class="text-center sm:text-left leading-tight">
+            <div>➖ Underline Day / Date</div>
+            <div class="text-xs sm:text-sm opacity-85 font-bold">Blue Line Pen</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Sentence Display Blackboard / Card -->
+      <div id="sentence-card" class="animate-pop-in bg-gradient-to-b from-slate-50 to-orange-50/60 border-4 border-orange-200 rounded-3xl p-6 sm:p-10 text-center shadow-inner relative">
+        <!-- Category Tag & Context Emoji Illustration -->
+        <div class="flex flex-col items-center justify-center mb-3">
+          <span id="category-pill" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 mb-2">
+            Day of the Week
+          </span>
+          <div id="sentence-emoji" class="text-5xl sm:text-6xl drop-shadow-sm">🎹</div>
+        </div>
+        
+        <!-- Interactive Words Container -->
+        <div id="words-container" class="flex flex-wrap items-center justify-center text-3xl sm:text-5xl font-extrabold text-slate-800 tracking-wide leading-relaxed my-2">
+          <!-- Words & Phrases injected dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Feedback Message & Next Button Bar -->
+      <div class="mt-6 min-h-[76px] flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-100/80 rounded-2xl px-5 py-3.5 border border-slate-200">
+        <div id="feedback-box" class="flex items-center gap-3 text-slate-700 font-bold text-base sm:text-lg text-center sm:text-left">
+          <span id="feedback-icon" class="text-2xl">💡</span>
+          <span id="feedback-text">Step 1: Click to <strong>CIRCLE 'on'</strong>!</span>
+        </div>
+
+        <button id="next-btn" onclick="nextSentence()"
+          class="hidden btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-lg sm:text-xl px-7 py-3 rounded-2xl flex items-center gap-2 cursor-pointer shrink-0 animate-bounce">
+          <span id="next-btn-label">Next Sentence</span>
+          <span>➡️</span>
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Summary / Review Screen (Hidden until all 8 sentences completed) -->
+    <section id="summary-screen" class="hidden p-5 sm:p-8 animate-pop-in">
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center justify-center w-20 h-20 bg-amber-100 rounded-full text-5xl mb-3 shadow-md">
+          🏆
+        </div>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-800">
+          Fantastic Work! All 8 Completed!
+        </h2>
+        <p class="text-slate-600 font-bold text-base sm:text-lg mt-1">
+          Review all 8 sentences with <span class="text-red-600 underline">circled 'on'</span> and <span class="text-blue-600 underline">underlined days / dates</span>:
+        </p>
+      </div>
+
+      <!-- All 8 Completed Sentences List -->
+      <div id="review-list" class="space-y-3.5 mb-7 max-h-[55vh] overflow-y-auto pr-1">
+        <!-- Populated dynamically with SVG circles and underlines -->
+      </div>
+
+      <!-- Grammar Rule Takeaway Box -->
+      <div class="bg-gradient-to-r from-amber-100 via-yellow-50 to-orange-100 border-3 border-amber-400 rounded-3xl p-5 sm:p-6 mb-7 shadow-sm">
+        <div class="flex items-start gap-4">
+          <div class="text-4xl sm:text-5xl">🌟</div>
+          <div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-amber-900 mb-1">
+              Grammar Rule:
+            </h3>
+            <p class="text-lg sm:text-xl font-extrabold text-slate-800">
+              Grammar Rule: We use <span class="inline-block px-2.5 py-0.5 bg-red-100 text-red-600 border-2 border-red-500 rounded-full mx-1">on</span> before <span class="text-blue-700 underline decoration-blue-600 decoration-4">days</span> (e.g., Monday) and <span class="text-blue-700 underline decoration-blue-600 decoration-4">dates</span> (e.g., 15th March)!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Play Again Button -->
+      <div class="text-center">
+        <button onclick="resetGame()"
+          class="btn-3d bg-orange-500 hover:bg-orange-600 text-white font-display font-bold text-xl sm:text-2xl px-8 py-4 rounded-2xl inline-flex items-center gap-3 cursor-pointer">
+          <span>Play Again</span>
+          <span>🔄</span>
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-4 text-center text-xs sm:text-sm font-bold text-slate-600/80">
+    Grade 4 English Classroom Interactive Activity • Preposition of Time: 'on' + Days & Dates
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. GAME DATA: 8 Sentences for Grade 4 ESL ('on' + Days / Dates)
+    // ==========================================
+    const sentencesData = [
+      {
+        id: 1,
+        type: "Day of the Week",
+        emoji: "🎹",
+        tokens: ["We", "have", "piano", "lesson", "on", "Monday"],
+        punct: ".",
+        targetCircle: "on",
+        targetUnderline: "Monday"
+      },
+      {
+        id: 2,
+        type: "Specific Date",
+        emoji: "🎂",
+        tokens: ["My", "sister's", "birthday", "is", "on", "15th March"],
+        punct: ".",
+        targetCircle: "on",
+        targetUnderline: "15th March"
+      },
+      {
+        id: 3,
+        type: "Day of the Week",
+        emoji: "🏊‍♀️",
+        tokens: ["They", "go", "swimming", "on", "Saturday"],
+        punct: ".",
+        targetCircle: "on",
+        targetUnderline: "Saturday"
+      },
+      {
+        id: 4,
+        type: "Specific Date",
+        emoji: "🏫",
+        tokens: ["Open", "Day", "is", "on", "20th January"],
+        punct: ".",
+        targetCircle: "on",
+        targetUnderline: "20th January"
+      },
+      {
+        id: 5,
+        type: "Day of the Week",
+        emoji: "👵",
+        tokens: ["Lucy", "visits", "her", "grandparents", "on", "Sunday"],
+        punct: ".",
+        targetCircle: "on",
+        targetUnderline: "Sunday"
+      },
+      {
+        id: 6,
+        type: "Specific Date",
+        emoji: "🎈",
+        tokens: ["Children's", "Day", "is", "on", "1st June"],
+        punct: ".",
+        targetCircle: "on",
+        targetUnderline: "1st June"
+      },
+      {
+        id: 7,
+        type: "Day of the Week",
+        emoji: "🎵",
+        tokens: ["We", "have", "music", "club", "on", "Friday"],
+        punct: ".",
+        targetCircle: "on",
+        targetUnderline: "Friday"
+      },
+      {
+        id: 8,
+        type: "Specific Date",
+        emoji: "🍜",
+        tokens: ["The", "food", "festival", "starts", "on", "22nd November"],
+        punct: ".",
+        targetCircle: "on",
+        targetUnderline: "22nd November"
+      }
+    ];
+
+    // ==========================================
+    // 2. GAME STATE
+    // ==========================================
+    let currentIndex = 0;
+    let currentTool = 'circle'; // 'circle' or 'underline'
+    let circledDone = false;
+    let underlinedDone = false;
+    let starsEarned = 0;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    // ==========================================
+    // 3. WEB AUDIO API SOUND EFFECTS
+    // ==========================================
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+
+        if (type === 'correct') {
+          const notes = [523.25, 659.25, 783.99]; // C5, E5, G5
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.16, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.35);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.36);
+          });
+        } else if (type === 'wrong') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(150, now + 0.22);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'fanfare') {
+          const melody = [523.25, 659.25, 783.99, 1046.50]; // C5 E5 G5 C6
+          melody.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+            gain.gain.setValueAtTime(0.2, now + idx * 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.45);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.1);
+            osc.stop(now + idx * 0.1 + 0.46);
+          });
+        }
+      } catch (e) {
+        // Ignore audio errors if blocked
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-toggle').textContent = soundEnabled ? '🔊' : '🔇';
+    }
+
+    // ==========================================
+    // 4. SVG HAND-DRAWN MARKERS (Circle & Underline)
+    // ==========================================
+    function createCircleSVG() {
+      return `
+        <svg class="circle-svg" viewBox="0 0 120 70" preserveAspectRatio="none">
+          <path class="circle-path" d="M 18,35 C 15,12 45,6 65,6 C 95,6 112,18 112,35 C 112,53 90,64 60,64 C 28,64 8,52 10,33 C 11,22 25,13 42,10" />
+        </svg>
+      `;
+    }
+
+    function createUnderlineSVG() {
+      return `
+        <svg class="underline-svg" viewBox="0 0 180 20" preserveAspectRatio="none">
+          <path class="underline-path" d="M 4,10 Q 90,6 176,11" />
+          <path class="underline-path" style="animation-delay: 0.15s; stroke-width: 3.5; opacity: 0.75;" d="M 12,16 Q 92,13 168,16" />
+        </svg>
+      `;
+    }
+
+    // ==========================================
+    // 5. CONFETTI SPARKLE EFFECT
+    // ==========================================
+    function spawnConfetti(x, y, count = 18) {
+      const colors = ['#ef4444', '#3b82f6', '#f59e0b', '#10b981', '#8b5cf6', '#ec4899'];
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${x}px`;
+        piece.style.top = `${y}px`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5);
+        const distance = 60 + Math.random() * 90;
+        piece.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+        piece.style.setProperty('--ty', `${Math.sin(angle) * distance - 30}px`);
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 1450);
+      }
+    }
+
+    // ==========================================
+    // 6. CORE GAMEPLAY LOGIC
+    // ==========================================
+    function selectTool(tool) {
+      currentTool = tool;
+      const circleBtn = document.getElementById('tool-circle-btn');
+      const underlineBtn = document.getElementById('tool-underline-btn');
+
+      if (tool === 'circle') {
+        circleBtn.className = 'btn-3d tool-active-circle border-3 border-red-400 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 font-extrabold text-base sm:text-lg cursor-pointer';
+        underlineBtn.className = 'btn-3d bg-slate-50 border-2 border-slate-300 text-slate-700 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 font-extrabold text-base sm:text-lg cursor-pointer';
+      } else {
+        underlineBtn.className = 'btn-3d tool-active-underline border-3 border-blue-500 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 font-extrabold text-base sm:text-lg cursor-pointer';
+        circleBtn.className = 'btn-3d bg-slate-50 border-2 border-slate-300 text-slate-700 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 font-extrabold text-base sm:text-lg cursor-pointer';
+      }
+    }
+
+    function updateFeedback(icon, htmlText, colorClass = 'text-slate-700') {
+      const box = document.getElementById('feedback-box');
+      box.className = `flex items-center gap-3 font-bold text-base sm:text-lg text-center sm:text-left ${colorClass}`;
+      document.getElementById('feedback-icon').textContent = icon;
+      document.getElementById('feedback-text').innerHTML = htmlText;
+    }
+
+    function updateProgressUI() {
+      const total = sentencesData.length;
+      document.getElementById('question-badge').textContent = `Question ${currentIndex + 1} of ${total}`;
+      const doneCount = (circledDone ? 1 : 0) + (underlinedDone ? 1 : 0);
+      document.getElementById('step-status').textContent = `${doneCount} / 2 Completed`;
+      document.getElementById('star-count').textContent = `${starsEarned} / ${total * 2}`;
+
+      const percent = ((currentIndex + doneCount * 0.5) / total) * 100;
+      document.getElementById('progress-bar').style.width = `${Math.max(8, percent)}%`;
+    }
+
+    function renderSentence() {
+      const data = sentencesData[currentIndex];
+      circledDone = false;
+      underlinedDone = false;
+      selectTool('circle');
+
+      // Re-trigger pop-in animation
+      const card = document.getElementById('sentence-card');
+      card.classList.remove('animate-pop-in');
+      void card.offsetWidth;
+      card.classList.add('animate-pop-in');
+
+      // Update Category Badge & Emoji
+      const pill = document.getElementById('category-pill');
+      pill.textContent = data.type;
+      if (data.type === 'Specific Date') {
+        pill.className = 'text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-purple-100 text-purple-700 mb-2';
+      } else {
+        pill.className = 'text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-sky-700 mb-2';
+      }
+
+      document.getElementById('sentence-emoji').textContent = data.emoji;
+      document.getElementById('next-btn').classList.add('hidden');
+
+      const container = document.getElementById('words-container');
+      container.innerHTML = '';
+
+      data.tokens.forEach((token, idx) => {
+        const isLast = idx === data.tokens.length - 1;
+        const wordWrapper = document.createElement('span');
+        wordWrapper.className = 'inline-flex items-baseline mx-1 sm:mx-1.5';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'word-btn font-display';
+        btn.dataset.token = token;
+        btn.innerHTML = `<span class="relative z-20">${token}</span>`;
+        btn.onclick = (e) => handleTokenClick(btn, token, e);
+
+        wordWrapper.appendChild(btn);
+
+        if (isLast && data.punct) {
+          const punctSpan = document.createElement('span');
+          punctSpan.className = 'text-slate-800 font-display -ml-1';
+          punctSpan.textContent = data.punct;
+          wordWrapper.appendChild(punctSpan);
+        }
+
+        container.appendChild(wordWrapper);
+      });
+
+      updateProgressUI();
+      updateFeedback('💡', `Step 1: Click to <strong>CIRCLE 'on'</strong>!`);
+    }
+
+    function handleTokenClick(btnElement, token, event) {
+      const data = sentencesData[currentIndex];
+      const rect = btnElement.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      // Mode 1: Circle 'on'
+      if (currentTool === 'circle') {
+        if (token.toLowerCase() === data.targetCircle.toLowerCase()) {
+          if (circledDone) {
+            updateFeedback('✅', `You already circled <strong>'on'</strong>! Now underline the day or date!`, 'text-emerald-700');
+            selectTool('underline');
+            return;
+          }
+          circledDone = true;
+          starsEarned++;
+          btnElement.insertAdjacentHTML('beforeend', createCircleSVG());
+          btnElement.classList.add('text-red-600');
+          playSound('correct');
+          spawnConfetti(centerX, centerY, 16);
+          updateProgressUI();
+
+          if (!underlinedDone) {
+            selectTool('underline');
+            updateFeedback('🎉', `Great job! You circled <strong>'on'</strong>! Now <strong>UNDERLINE</strong> the ${data.type.toLowerCase()}!`, 'text-emerald-700');
+          } else {
+            checkSentenceComplete(centerX, centerY);
+          }
+        } else {
+          triggerWrongShake(btnElement);
+          playSound('wrong');
+          if (token === data.targetUnderline) {
+            updateFeedback('🤔', `<strong>'${token}'</strong> is the ${data.type.toLowerCase()}! Switch to <strong>Underline</strong>, or circle <strong>'on'</strong> first!`, 'text-amber-700');
+          } else {
+            updateFeedback('😅', `Oops! Try again — look for the preposition <strong>'on'</strong>!`, 'text-rose-600');
+          }
+        }
+      } 
+      // Mode 2: Underline Day or Date
+      else if (currentTool === 'underline') {
+        if (token === data.targetUnderline) {
+          if (underlinedDone) {
+            updateFeedback('✅', `You already underlined <strong>'${token}'</strong>!`, 'text-emerald-700');
+            return;
+          }
+          underlinedDone = true;
+          starsEarned++;
+          btnElement.insertAdjacentHTML('beforeend', createUnderlineSVG());
+          btnElement.classList.add('text-blue-700');
+          playSound('correct');
+          spawnConfetti(centerX, centerY, 16);
+          updateProgressUI();
+
+          if (!circledDone) {
+            selectTool('circle');
+            updateFeedback('👏', `Awesome! You underlined <strong>'${token}'</strong>! Now <strong>CIRCLE 'on'</strong>!`, 'text-blue-700');
+          } else {
+            checkSentenceComplete(centerX, centerY);
+          }
+        } else {
+          triggerWrongShake(btnElement);
+          playSound('wrong');
+          if (token.toLowerCase() === 'on') {
+            updateFeedback('⭕', `That's <strong>'on'</strong>! Now look for the <strong>Day or Date</strong> to underline!`, 'text-amber-700');
+          } else {
+            updateFeedback('😅', `Oops! Try again — which part is a <strong>day or date</strong>?`, 'text-rose-600');
+          }
+        }
+      }
+    }
+
+    function triggerWrongShake(el) {
+      el.classList.remove('shake-wrong');
+      void el.offsetWidth;
+      el.classList.add('shake-wrong');
+      setTimeout(() => el.classList.remove('shake-wrong'), 460);
+    }
+
+    function checkSentenceComplete(x, y) {
+      if (circledDone && underlinedDone) {
+        const data = sentencesData[currentIndex];
+        playSound('fanfare');
+        spawnConfetti(x, y, 28);
+        updateFeedback(
+          '🌟',
+          `Superstar! <span class="text-red-600 font-black">'on'</span> + <span class="text-blue-600 font-black">${data.targetUnderline}</span>!`,
+          'text-emerald-700'
+        );
+
+        const nextBtn = document.getElementById('next-btn');
+        const nextLabel = document.getElementById('next-btn-label');
+        nextLabel.textContent = currentIndex < sentencesData.length - 1 ? 'Next Sentence' : 'See All 8 Sentences';
+        nextBtn.classList.remove('hidden');
+      }
+    }
+
+    function nextSentence() {
+      if (currentIndex < sentencesData.length - 1) {
+        currentIndex++;
+        renderSentence();
+      } else {
+        showSummaryScreen();
+      }
+    }
+
+    // ==========================================
+    // 7. SUMMARY SCREEN (All 8 Marked Sentences)
+    // ==========================================
+    function showSummaryScreen() {
+      document.getElementById('game-screen').classList.add('hidden');
+      const summaryScreen = document.getElementById('summary-screen');
+      summaryScreen.classList.remove('hidden');
+
+      playSound('fanfare');
+      spawnConfetti(window.innerWidth / 2, window.innerHeight / 3, 45);
+
+      const reviewList = document.getElementById('review-list');
+      reviewList.innerHTML = '';
+
+      sentencesData.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 shadow-sm';
+
+        const tokensHTML = item.tokens.map((tok, tIdx) => {
+          const suffix = tIdx === item.tokens.length - 1 ? item.punct : '';
+          if (tok.toLowerCase() === item.targetCircle.toLowerCase()) {
+            return `<span class="relative inline-block mx-1 text-red-600 font-black">${tok}${createCircleSVG()}</span>${suffix}`;
+          } else if (tok === item.targetUnderline) {
+            return `<span class="relative inline-block mx-1 text-blue-700 font-black">${tok}${createUnderlineSVG()}</span>${suffix}`;
+          }
+          return `<span class="mx-1">${tok}${suffix}</span>`;
+        }).join(' ');
+
+        const badgeColor = item.type === 'Specific Date'
+          ? 'bg-purple-100 text-purple-700'
+          : 'bg-sky-100 text-sky-700';
+
+        row.innerHTML = `
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="w-8 h-8 rounded-full bg-orange-500 text-white font-display font-bold flex items-center justify-center text-sm shrink-0">
+              ${idx + 1}
+            </span>
+            <span class="text-2xl">${item.emoji}</span>
+            <div class="font-display text-lg sm:text-2xl font-bold text-slate-800 leading-relaxed">
+              ${tokensHTML}
+            </div>
+          </div>
+          <span class="hidden sm:inline-block text-xs font-extrabold px-2.5 py-1 rounded-full ${badgeColor} shrink-0">
+            ${item.type}
+          </span>
+        `;
+        reviewList.appendChild(row);
+      });
+    }
+
+    function resetGame() {
+      currentIndex = 0;
+      starsEarned = 0;
+      document.getElementById('summary-screen').classList.add('hidden');
+      document.getElementById('game-screen').classList.remove('hidden');
+      renderSentence();
+    }
+
+    // Initialize first sentence on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSentence();
+    });
+  </script>
+</body>
+</html>
